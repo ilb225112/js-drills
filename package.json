@@ -1,0 +1,23 @@
+{
+  "name": "js-drills",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/ilb225112/js-drills#readme",
+  "bugs": {
+    "url": "https://github.com/ilb225112/js-drills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilb225112/js-drills.git"
+  },
+  "license": "ISC",
+  "author": "chirag",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
