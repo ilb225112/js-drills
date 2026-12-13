@@ -194,9 +194,15 @@ test("omit & create an object: ", ()=>{
 
 //---- additional ----
 // Empty input tests
+const emptyObj: Record<string, unknown> ={};
+interface Product {
+  name: string;
+  category: string;
+}
+const emptyItems: Product[] = [];
 test("handles empty arrays and objects across utilities", () => {
   assert.equal(sumBy([], "price"), 0);
-  assert.deepEqual(groupBy([], (item)=>item.category), {});
+  assert.deepEqual(groupBy(emptyItems, (item)=>item.category), {});
   assert.deepEqual(countBy([], "category"), {});
   assert.deepEqual(uniqueBy([], "id"), []);
   assert.equal(invoiceTotal([]), 0);
@@ -208,8 +214,8 @@ test("handles empty arrays and objects across utilities", () => {
   assert.deepEqual(chunk([], 3), []);
   assert.deepEqual(flatten([]), []);
   assert.deepEqual(sortBy([], "price"), []);
-  assert.deepEqual(pick({}, ["name"]), {});
-  assert.deepEqual(omit({}, ["id"]), {});
+  assert.deepEqual(pick(emptyObj, ["name"]), {});
+  assert.deepEqual(omit(emptyObj, ["id"]), {});
 });
 
 //===============================================
