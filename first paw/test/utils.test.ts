@@ -196,7 +196,7 @@ test("omit & create an object: ", ()=>{
 // Empty input tests
 test("handles empty arrays and objects across utilities", () => {
   assert.equal(sumBy([], "price"), 0);
-  assert.deepEqual(groupBy([], "category"), {});
+  assert.deepEqual(groupBy([], (item)=>item.category), {});
   assert.deepEqual(countBy([], "category"), {});
   assert.deepEqual(uniqueBy([], "id"), []);
   assert.equal(invoiceTotal([]), 0);
