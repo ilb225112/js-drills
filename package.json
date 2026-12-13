@@ -18,6 +18,9 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node --test"
+    "start:d2": "node asyncJs/src/index.js",
+    "test": "node --test",
+    "test:d1" : "node --test \"first paw/test\"",
+    "test:d2" : "node --test asyncJs/test"
   }
 }
