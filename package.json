@@ -18,9 +18,15 @@
     "test": "test"
   },
   "scripts": {
-    "start:d2": "node asyncJs/src/index.js",
-    "test": "node --test",
-    "test:d1" : "node --test \"first paw/test\"",
-    "test:d2" : "node --test asyncJs/test"
+    "typecheck": "tsc --noEmit",
+    "start:d2": "npx tsx asyncJs/src/index.ts",
+    "test": "npx tsx --test",
+    "test:d1": "npx tsx --test \"first paw/test/*.test.ts\"",
+    "test:d2": "npx tsx --test \"asyncJs/test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
   }
 }

@@ -1,5 +1,13 @@
-import { sleep } from "./async-utils.js";
-import { validateItem } from "./errors.js";
+import { sleep } from "./async-utils.ts";
+import { validateItem } from "./errors.ts";
+import type { PaymentResult } from "./types.ts";
+
+export function handlePayment(result:PaymentResult):string{
+    if(result.status === "SUCCESS"){
+        return `Transaction: ${result.transactionId}`;
+    }
+    return `Payment failed: ${result.reason}`;
+}
 
 export async function task(name,duration){
     console.log(`${name},started`);

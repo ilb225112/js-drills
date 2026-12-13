@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { sleep, retry } from "../src/async-utils.js";
-import { loadDashboardData, generateInvoice } from "../src/tasks.js";
+import { loadDashboardData, generateInvoice, handlePayment } from "../src/tasks.js";
 import { validateItem, ValidationError } from "../src/errors.js";
 
 test("sleep waits at least the requested duration", async ()=>{
@@ -107,4 +107,9 @@ test("generateInvoce catches errors from any step in one central catch", async()
         errorType:"ValidationError",
         message: "Quantity must be greater than 0",
     });
+});
+
+test("quick conversion test:",()=>{
+    assert.equal(handlePayment({status: "SUCCESS", transactionId: "TXN_99"}),"Transaction: TXN_99");
+    assert.equal(handlePayment({status:"FAILED", reason:"Insufficient funds"}),"Payment failed: Insufficient funds");
 });

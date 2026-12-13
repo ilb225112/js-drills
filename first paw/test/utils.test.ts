@@ -3,9 +3,9 @@ import assert from "node:assert/strict"
 
 // function imports
 import { sumBy, groupBy, countBy,uniqueBy, invoiceTotal, topNItems, averageBy,
-        minBy, maxBy, partition, chunk, flatten, sortBy, pick, omit } from "../src/utils.js"
+        minBy, maxBy, partition, chunk, flatten, sortBy, pick, omit, findItem } from "../src/utils.ts"
 
-
+import type { Item } from "../src/types.ts";
 //===============================================
 //sumBy
 const dummy1=[
@@ -45,7 +45,7 @@ let op2={
 }
 
 test("Group by category",()=>{
-    assert.deepEqual(groupBy(dummy2,"category"),op2);
+    assert.deepEqual(groupBy(dummy2,(item)=>item.category),op2);
 });
 
 
@@ -256,4 +256,24 @@ test("sortBy and topNItems do not mutate the original array", () => {
   sortBy(original, "price");
   topNItems(original, 2, "price");
   assert.deepEqual(original, [{ price: 90 }, { price: 30 }, { price: 60 }]);
+});
+
+
+
+//=====================================
+// ts converted first test
+const sampleItems:Item[]=[
+  { id: 1, name: "Notebook", priceInPaise: 4500, stock: 12 },
+  { id: 2, name: "Pen Box", priceInPaise: 12000, stock: 5 },
+]
+test("findItem works successfully",()=>{
+  assert.deepEqual(findItem(sampleItems,1),{
+    success: true,
+    data: { id: 1, name: "Notebook", priceInPaise: 4500, stock: 12 },
+  });
+
+  assert.deepEqual(findItem(sampleItems,999), {
+    success: false,
+    error: "Item 999 not found",
+  });
 });

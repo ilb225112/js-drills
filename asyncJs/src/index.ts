@@ -1,5 +1,5 @@
-import {sleep} from "./async-utils.js";
-import { runParallel, runSequential } from "./tasks.js";
+import {sleep} from "./async-utils.ts";
+import { runParallel, runSequential } from "./tasks.ts";
 
 console.log("Sequential: ", await runSequential());
 console.log("Parallel: ",await runParallel());

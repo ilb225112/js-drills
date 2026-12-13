@@ -1,1 +1,10 @@
 .vscode
+node_modules/
+
+dist/
+build/
+*.tsbuildinfo
+
+npm-debug.log*
+.DS_Store
+Thumbs.db
