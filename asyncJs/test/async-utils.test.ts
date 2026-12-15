@@ -65,18 +65,18 @@ test("Promise.allSettled return partial success along with erros", async()=>{
 });
 
 test("validateitem accepts valid items & throws ValidationError on invalid input",()=>{
-    assert.equal(validateItem({name:"Rice",qty:2,pricePaise:5500}),true);
+    assert.equal(validateItem({name:"Rice",qty:2,priceInPaise:5500}),true);
 
     assert.throws(
-        ()=>validateItem({name:" ",qty:1,pricePaise:1000}),
+        ()=>validateItem({name:" ",qty:1,priceInPaise:1000}),
         (err)=>err instanceof ValidationError && err.name==="ValidationError"
     );
     assert.throws(
-        () => validateItem({ name: "Milk", qty: 0, pricePaise: 3000 }),
+        () => validateItem({ name: "Milk", qty: 0, priceInPaise: 3000 }),
         ValidationError
     );
     assert.throws(
-        () => validateItem({ name: "Oil", qty: 1, pricePaise: 99.5 }),
+        () => validateItem({ name: "Oil", qty: 1, priceInPaise: 99.5 }),
         ValidationError
     );    
 }
@@ -100,7 +100,7 @@ test("generateInvoce catches errors from any step in one central catch", async()
     const badProduct = await generateInvoice("Cust-101",[{
         name:"Soap",
         qty:-1,
-        pricePaise:2500,
+        priceInPaise:2500,
     }]);
     assert.deepEqual(badProduct,{
         ok:false,

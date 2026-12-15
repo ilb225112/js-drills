@@ -1,21 +1,17 @@
 export interface Item{
-    id: number;
     name: string;
+    qty: number;
     priceInPaise: number;
-    stock: number;
 }
 
-export interface InvoiceLine{
-    itemId: number;
-    quantity: number;
-    priceInPaise:number;
+export interface Customer{
+    id:string;
+    name:string;
 }
 
-export interface Invoice{
-    id: number;
-    lines: InvoiceLine[];
-    totalInPaise: number;
-}
+export type InvoiceOutcome =
+    {ok:true; customer:string; itemCount:number; totalPaise:number} |
+    {ok:false; errorType:string;message:string};
 
 export type PaymentStatus="UNPAID" | "PARTIAL" | "PAID";
 

@@ -250,7 +250,7 @@ test("chunk handles size larger than array and invalid size <= 0", () => {
 });
 
 test("pick and omit handle non-existent keys and empty key lists", () => {
-  const item = { name: "Rice", price: 60 };
+  const item:{name:string,price:number,discount?:number} = { name: "Rice", price: 60 };
   assert.deepEqual(pick(item, ["name", "discount"]), { name: "Rice" });
   assert.deepEqual(pick(item, []), {});
   assert.deepEqual(omit(item, ["discount"]), { name: "Rice", price: 60 });
