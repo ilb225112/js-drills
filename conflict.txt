@@ -1,1 +1,0 @@
-"The invoice status is pending"
